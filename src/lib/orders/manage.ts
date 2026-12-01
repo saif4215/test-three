@@ -24,7 +24,8 @@ async function releaseOrder(c: Db, order: LockedOrder) {
   if (order.promotion_code) await c.query("update promotions set used_count = greatest(0, used_count - 1) where upper(code) = upper($1)", [order.promotion_code]);
 }
 
-export async function changeOrderStatus(orderId: string, to: OrderStatus, actor: Actor, note = "", ip: string | null = null): Promise<void> {
+/** Moves an order to a new status. Returns false when it was already there (nothing changed), true when this call changed it. */
+export async function changeOrderStatus(orderId: string, to: OrderStatus, actor: Actor, note = "", ip: string | null = null): Promise<boolean> {
   const result = await tx(async (c) => {
     const cur = (await c.query<LockedOrder>("select id, status, mode, payment_status, promotion_code, order_number from orders where id = $1 for update", [orderId])).rows[0];
     if (!cur) throw new UserError("That order no longer exists.");
@@ -40,6 +41,7 @@ export async function changeOrderStatus(orderId: string, to: OrderStatus, actor:
     return cur;
   });
   if (result) await notifyCustomerOfStatus(orderId, to, note);
+  return !!result;
 }
 
 export async function addInternalNote(orderId: string, note: string, actor: Actor, ip: string | null = null): Promise<void> {
