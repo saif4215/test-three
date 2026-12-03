@@ -15,7 +15,7 @@ export default async function PackingListPage({ searchParams }: { searchParams: 
   return (
     <>
       <div className="no-print"><Breadcrumb items={[{ href: "/admin/orders", label: "Orders" }, { label: "Packing list" }]} /></div>
-      <AdminHeading title="Packing list" actions={<><Link href="/admin/orders" className="btn-secondary no-print">Back to orders</Link><PrintButton label="Print this list" /></>}>
+      <AdminHeading title="Packing list" actions={<><Link href="/admin/orders" className="btn-secondary no-print">Back to orders</Link><Link href={`/admin/orders/slips?${new URLSearchParams({ scope, ...(sp.method ? { method: sp.method } : {}) })}`} className="btn-secondary no-print">Print order slips</Link><PrintButton label="Print this list" /></>}>
         {PACKING_SCOPES[scope].label} grouped by the student’s grade or class, so each class’s items can be handed out together.
       </AdminHeading>
       <form method="get" className="card no-print mb-6 flex flex-wrap items-end gap-4 p-5">
