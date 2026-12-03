@@ -39,10 +39,11 @@ export function HandOverButton({ id, number, q }: { id: string; number: string; 
 }
 
 /** For an order nobody has paid for online: record that the money was taken at the desk. */
-export function RecordPaymentButton({ id, amount }: { id: string; amount: string }) {
+export function RecordPaymentButton({ id, amount, q }: { id: string; amount: string; q: string }) {
   return (
     <ActionForm action={recordDeskPaymentAction} className="space-y-2">
       <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="q" value={q} />
       <SubmitButton className="btn-secondary w-full !min-h-12" pendingLabel="Recording…">
         Record {amount} received
       </SubmitButton>

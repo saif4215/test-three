@@ -34,14 +34,21 @@ export async function handOverAction(_prev: ActionState, form: FormData): Promis
   redirect(`/admin/pickup?${new URLSearchParams({ ...(q ? { q } : {}), done: number })}`);
 }
 
-/** The person at the desk took the money (cash, cheque, a school account...): record it so the order shows as paid. */
+/**
+ * The person at the desk took the money (cash, cheque, a school account...): record it so the order shows as paid.
+ * Like handing over, it shows the desk again with a note in the address: the button that was pressed is gone once the
+ * order is paid, and a message inside it would go with it.
+ */
 export async function recordDeskPaymentAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  let number = "";
   const res = await adminAction("orders.payment", async (admin, ip) => {
     const id = fd(form, "id");
     if (!isUuid(id)) throw new UserError("That order wasn’t found.");
+    number = (await query<{ order_number: string }>("select order_number from orders where id = $1", [id])).rows[0]?.order_number ?? "";
     await recordManualPayment(id, { id: admin.id, label: admin.email }, "Collected at the pickup desk", ip);
-    return "Payment recorded.";
   });
-  if (res.ok) revalidatePath("/admin/pickup");
-  return res;
+  if (!res.ok) return res;
+  revalidatePath("/admin/pickup");
+  const q = fd(form, "q").slice(0, 80);
+  redirect(`/admin/pickup?${new URLSearchParams({ ...(q ? { q } : {}), paid: number })}`);
 }

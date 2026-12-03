@@ -77,8 +77,8 @@ test.describe("pickup desk", () => {
     await find(page, number);
     const c = card(page, number);
     await c.getByRole("button", { name: /^Record \$.* received$/ }).click();
-    await expect(c.getByText("Payment recorded.")).toBeVisible();
-    await page.reload();
+    // The confirmation is on the desk itself (the button that was pressed is gone once the order is paid).
+    await expect(page.getByText(`Payment recorded for ${number}`)).toBeVisible();
     await expect(card(page, number).getByText(/Not paid online/)).toHaveCount(0);
     await expect(card(page, number).getByText(/^Paid/)).toBeVisible();
   });

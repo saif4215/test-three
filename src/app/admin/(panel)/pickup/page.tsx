@@ -57,7 +57,7 @@ function OrderCard({ o, q, canPay, timezone }: { o: PickupOrder; q: string; canP
       ) : null}
 
       <div className="mt-5 space-y-3">
-        {info.canHandOver && due > 0 && canPay ? <RecordPaymentButton id={o.id} amount={formatMoney(due)} /> : null}
+        {info.canHandOver && due > 0 && canPay ? <RecordPaymentButton id={o.id} amount={formatMoney(due)} q={q} /> : null}
         {info.canHandOver ? <HandOverButton id={o.id} number={o.orderNumber} q={q} /> : null}
         <Link href={`/admin/orders/${o.id}`} className="inline-block text-sm underline underline-offset-4">Open the full order</Link>
       </div>
@@ -65,11 +65,12 @@ function OrderCard({ o, q, canPay, timezone }: { o: PickupOrder; q: string; canP
   );
 }
 
-export default async function PickupDeskPage({ searchParams }: { searchParams: Promise<{ q?: string; done?: string }> }) {
+export default async function PickupDeskPage({ searchParams }: { searchParams: Promise<{ q?: string; done?: string; paid?: string }> }) {
   const admin = await requireAdmin("orders.manage");
   const sp = await searchParams;
   const q = (sp.q ?? "").trim().slice(0, 80);
   const done = /^[A-Za-z0-9-]{4,40}$/.test(sp.done ?? "") ? sp.done : null;
+  const paid = /^[A-Za-z0-9-]{4,40}$/.test(sp.paid ?? "") ? sp.paid : null;
   const settings = await getStoreSettings();
   const canPay = can(admin.role, "orders.payment");
   const [results, waiting] = await Promise.all([q ? searchPickupOrders(q) : Promise.resolve([]), q ? Promise.resolve(null) : waitingPickupOrders(50)]);
@@ -81,6 +82,12 @@ export default async function PickupDeskPage({ searchParams }: { searchParams: P
       {done ? (
         <div className="mb-5">
           <Alert tone="ok" title={`Handed over: ${done}`}>Ready for the next person.</Alert>
+        </div>
+      ) : null}
+
+      {paid ? (
+        <div className="mb-5">
+          <Alert tone="ok" title={`Payment recorded for ${paid}`}>Now you can hand it over.</Alert>
         </div>
       ) : null}
 
