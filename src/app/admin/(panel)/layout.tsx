@@ -22,6 +22,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       items: [
         { href: "/admin", label: "Dashboard" },
         ...item("/admin/orders", "Orders", "orders.view", pending),
+        ...item("/admin/pickup", "Pickup desk", "orders.manage"),
         ...item("/admin/products", "Products", "products.view"),
         ...item("/admin/inventory", "Inventory", "products.view"),
         ...item("/admin/content", "Homepage & content", "content.manage"),

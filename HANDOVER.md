@@ -13,6 +13,8 @@ Everything you need to take this over. For commands and set-up details see `READ
 
 The shop contains **no real products, prices, policies, contact details or logos**. The 8 "Sample" items are added with the **Add sample products** button on the admin Dashboard (or `npm run db:seed:demo`) and removed with **Remove all sample products** (or `npm run db:unseed:demo`).
 
+**On pickup day:** volunteers use **Pickup desk** in the admin menu (it works well on a phone): find the order, check the items, take any payment owed, then press Hand over. Staff accounts can use it.
+
 **If something seems wrong after deploying:** open **More → Site check** in the admin area first. It checks the database, the site address, picture storage and the automatic housekeeping, and says what to do about each.
 
 ## Launch checklist (in this order)
