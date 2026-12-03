@@ -42,6 +42,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
         actions={
           <>
             <Link href="/admin/orders/packing-list" className="btn-secondary btn-sm">Packing list</Link>
+            <Link href="/admin/orders/slips" className="btn-secondary btn-sm">Print slips</Link>
             {can(admin.role, "orders.export") ? <DownloadLink href="/api/admin/export/orders">Export CSV</DownloadLink> : null}
           </>
         }

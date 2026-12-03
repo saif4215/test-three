@@ -27,7 +27,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   return (
     <>
       <Breadcrumb items={[{ href: "/admin/orders", label: "Orders" }, { label: o.order_number }]} />
-      <AdminHeading title={o.order_number} actions={<StatusBadge status={o.status} />}>
+      <AdminHeading title={o.order_number} actions={<><Link href={`/admin/orders/${o.id}/slip`} className="btn-secondary btn-sm">Print order slip</Link><StatusBadge status={o.status} /></>}>
         Placed {formatDateTime(o.created_at, settings.timezone)} · {o.mode === "request" ? "Order request (no online payment)" : "Online payment order"} · Payment: {o.payment_status === "none" ? "not taken online" : o.payment_status}
       </AdminHeading>
 

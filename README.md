@@ -47,6 +47,8 @@ A new store is **browse-only**: open *Admin → Settings → Feature switches* a
 
 Rate limits use the visitor's address. Run the app behind your host's proxy (which appends it to `X-Forwarded-For`); `TRUSTED_PROXY_HOPS` (default 1) says how many proxies to trust, and `0` ignores the header when the app is reached directly. The address a visitor forges at the start of that header is never used.
 
+**Order slips.** Each order has a printable one-page slip (**Print order slip** on the order, or **Print slips** on the Orders page for a whole group in class order): who it is for, exactly what to pack, and a thick-bordered **COLLECT $X AT PICKUP** or **PAID** line, with Packed / Handed over boxes and a place for initials. Black and white, one slip per page; "Save as PDF" in the print window works too.
+
 **Pickup desk.** For the table where orders are collected: **Pickup desk** in the admin menu (Owner, Admin and Staff). Type an order number, parent, student or class, and it shows what is in the order, what is still owed, and a big **Hand over** button (two taps, so a stray tap can't complete an order). An order already collected is clearly marked and can't be handed over twice. With nothing typed it lists the orders that are ready for pickup. Orders not yet confirmed can't be handed over.
 
 **Site check.** In the admin area (Owner only; under **More**) there is a **Site check** page that says in plain words whether the site is set up properly: the database, whether the site knows its own address, whether uploaded pictures can be saved (and will survive a restart), and whether the automatic housekeeping is running, each with what to do if not. The Dashboard points the Owner to it when something needs a look.
